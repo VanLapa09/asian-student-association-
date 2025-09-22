@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Asian Student Association - Calendar</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Calendar-specific styling */
+    .calendar-container {
+      max-width: 900px;
+      margin: 40px auto;
+    }
+
+    .month {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .month h2 {
+      color: #4169e1; /* Royal Blue */
+      margin: 0;
+    }
+
+    .month button {
+      background: #27408b; /* Darker royal blue */
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+
+    .month button:hover {
+      background: #4169e1;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: center;
+    }
+
+    th {
+      color: #ffffff;
+      background: #4169e1;
+      padding: 10px;
+    }
+
+    td {
+      height: 80px;
+      border: 1px solid #c0c0c0;
+      vertical-align: top;
+      position: relative;
+      padding: 5px;
+      cursor: default;
+    }
+
+    td.event {
+      background: #cce0ff; /* Light royal blue for events */
+      border-left: 4px solid #4169e1;
+    }
+
+    td .event-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #0d1b2a;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="recaps.html">Recaps</a>
+      <a href="calendar.html">Calendar</a>
+      <a href="photos.html">Photos</a>
+      <a href="media.html">Media</a>
+      <a href="spotlight.html">Spotlight</a>
+      <a href="exec.html">Exec Board</a>
+      <a href="blog.html">Blog</a>
+    </nav>
+  </header>
+
+  <!-- Calendar Section -->
+  <main>
+    <div class="calendar-container">
+      <div class="month">
+        <button id="prev">Prev</button>
+        <h2 id="monthYear">Month Year</h2>
+        <button id="next">Next</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Sun</th>
+            <th>Mon</th>
+            <th>Tue</th>
+            <th>Wed</th>
+            <th>Thu</th>
+            <th>Fri</th>
+            <th>Sat</th>
+          </tr>
+        </thead>
+        <tbody id="calendar-body">
+          <!-- JavaScript will populate days -->
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Asian Student Association. All rights reserved.</p>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    const calendarBody = document.getElementById("calendar-body");
+    const monthYear = document.getElementById("monthYear");
+    const prevBtn = document.getElementById("prev");
+    const nextBtn = document.getElementById("next");
+
+    let today = new Date();
+    let currentMonth = today.getMonth();
+    let currentYear = today.getFullYear();
+
+    const months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+
+    // Sample events
+    const events = [
+      { date: "2025-09-22", name: "Next Meeting" },
+      { date: "2025-09-27", name: "Mid Autumn Fest" },
+      
+    ];
+
+    function showCalendar(month, year) {
+      calendarBody.innerHTML = "";
+      monthYear.innerHTML = months[month] + " " + year;
+
+      let firstDay = new Date(year, month).getDay();
+      let daysInMonth = new Date(year, month + 1, 0).getDate();
+
+      let date = 1;
+      for (let i = 0; i < 6; i++) { // 6 weeks max
+        let row = document.createElement("tr");
+
+        for (let j = 0; j < 7; j++) {
+          let cell = document.createElement("td");
+          if (i === 0 && j < firstDay) {
+            cell.innerHTML = "";
+          } else if (date > daysInMonth) {
+            break;
+          } else {
+            cell.innerHTML = `<div>${date}</div>`;
+
+            // Check if this date has an event
+            let fullDate = `${year}-${String(month+1).padStart(2,'0')}-${String(date).padStart(2,'0')}`;
+            let event = events.find(e => e.date === fullDate);
+            if (event) {
+              cell.classList.add("event");
+              let eventDiv = document.createElement("div");
+              eventDiv.classList.add("event-name");
+              eventDiv.textContent = event.name;
+              cell.appendChild(eventDiv);
+            }
+
+            date++;
+          }
+          row.appendChild(cell);
+        }
+        calendarBody.appendChild(row);
+      }
+    }
+
+    prevBtn.addEventListener("click", () => {
+      currentMonth--;
+      if(currentMonth < 0){
+        currentMonth = 11;
+        currentYear--;
+      }
+      showCalendar(currentMonth, currentYear);
+    });
+
+    nextBtn.addEventListener("click", () => {
+      currentMonth++;
+      if(currentMonth > 11){
+        currentMonth = 0;
+        currentYear++;
+      }
+      showCalendar(currentMonth, currentYear);
+    });
+
+    showCalendar(currentMonth, currentYear);
+  </script>
+
+</body>
+</html>

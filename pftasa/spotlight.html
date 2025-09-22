@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Asian Student Association - Spotlight</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .spotlight-container {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 20px;
+      text-align: center;
+    }
+
+    h1 {
+      color: #4169e1;
+      margin-bottom: 30px;
+    }
+
+    .spotlight-card {
+      background: #ffffff;
+      border-left: 5px solid #4169e1;
+      border-radius: 8px;
+      box-shadow: 3px 3px 10px rgba(0,0,0,0.1);
+      padding: 20px;
+      max-width: 700px;
+      margin: 0 auto;
+      transition: transform 0.3s;
+    }
+
+    .spotlight-card img {
+      width: 100%;
+      max-height: 300px;
+      object-fit: cover;
+      border-radius: 5px;
+      margin-bottom: 15px;
+    }
+
+    .spotlight-card h2 {
+      font-size: 1.5rem;
+      margin: 5px 0;
+      color: #0d1b2a;
+    }
+
+    .spotlight-card h3 {
+      font-size: 1.1rem;
+      margin: 5px 0;
+      color: #666;
+    }
+
+    .spotlight-card p {
+      font-size: 1rem;
+      color: #333;
+      margin-bottom: 15px;
+    }
+
+    .donate-btn {
+      display: inline-block;
+      background: #4169e1;
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+
+    .donate-btn:hover {
+      background: #27408b;
+    }
+
+    .nav-buttons {
+      display: flex;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .nav-buttons button {
+      background: #4169e1;
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition:  0.2s;
+    }
+
+    .nav-buttons button:hover {
+      background: #27408b;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="recaps.html">Recaps</a>
+      <a href="calendar.html">Calendar</a>
+      <a href="photos.html">Photos</a>
+      <a href="media.html">Media</a>
+      <a href="spotlight.html">Spotlight</a>
+      <a href="exec.html">Exec Board</a>
+      <a href="blog.html">Blog</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="spotlight-container">
+      <h1>Monthly Spotlight</h1>
+
+      <div class="spotlight-card" id="spotlightCard">
+        <img id="spotlightImage" src="images/napawf.jpg" alt="Organization 1">
+        <h2 id="spotlightName">National Asian Pacific American Women's Forum</h2>
+        <h3 id="spotlightMonth">September 2025</h3>
+        <p id="spotlightDescription">Advocates for social justice and gender equity for Asian and Pacific Islander women and girls through policy, education, and community programs.</p>
+        <a id="donateBtn" class="donate-btn" href="https://secure.everyaction.com/iYArFMUay0CSCmGjJ_0i7Q2" target="_blank">Donate</a>
+      </div>
+
+      <div class="nav-buttons">
+        <button onclick="prevMonth()">Previous</button>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 PFTASA. All rights reserved.</p>
+  </footer>
+
+  <script> /*
+    const spotlights  = [
+      {
+        name: "API Equality-LA",
+        month: "September 2025",
+        description: "Fights for civil rights and equality for Asian and Pacific Islander communities in Los Angeles through advocacy, education, and outreach.",
+        image: "org1.jpg",
+        donate: "https://apiequalityla.org/donate"
+      },
+      {
+        name: "Asian Americans Advancing Justice",
+        month: "October 2025",
+        description: "National nonprofit providing legal advocacy, policy initiatives, and education to protect and empower Asian American communities.",
+        image: "org2.jpg",
+        donate: "https://www.advancingjustice-aajc.org/donate"
+      },
+      {
+        name: "CAAAV Organizing Asian Communities",
+        month: "November 2025",
+        description: "Grassroots organization in New York City supporting low-income Asian immigrant communities through organizing, advocacy, and leadership development.",
+        image: "org3.jpg",
+        donate: "https://caaav.org/donate/"
+      },
+      {
+        name: "National Asian Pacific American Women's Forum",
+        month: "December 2025",
+        description: "Advocates for social justice and gender equity for Asian and Pacific Islander women and girls through policy, education, and community programs.",
+        image: "org4.jpg",
+        donate: "https://www.napawf.org/donate/"
+      }
+    ]; 
+
+    // Start at most recent month
+    let current = spotlights.length - 1;
+
+    function updateSpotlight() {
+      const spotlight = spotlights[current];
+      document.getElementById('spotlightName').textContent = spotlight.name;
+      document.getElementById('spotlightMonth').textContent = spotlight.month;
+      document.getElementById('spotlightDescription').textContent = spotlight.description;
+      document.getElementById('spotlightImage').src = spotlight.image;
+      document.getElementById('spotlightImage').alt = spotlight.name;
+      document.getElementById('donateBtn').href = spotlight.donate;
+    }
+
+    function prevMonth() {
+      current = (current - 1 + spotlights.length) % spotlights.length;
+      updateSpotlight();
+    } */
+  </script>
+
+</body>
+</html>
